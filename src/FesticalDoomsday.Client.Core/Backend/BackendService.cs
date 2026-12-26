@@ -9987,16 +9987,6 @@ public sealed class BackendService : IDisposable
                 return;
             }
 
-            var reservedTroops = activeSlots
-                .Where(active => active.TroopId == slot.TroopId)
-                .Aggregate(0UL, (total, active) => total + active.TroopCount);
-            if (troopCount > ownedTroops - Math.Min(ownedTroops, reservedTroops))
-            {
-                if (ShouldReportFarmIssue(slot.Index))
-                    EmitAutoFarmStatus("waiting_formation", slot);
-                return;
-            }
-
             // The vehicle square holds one of two different things:
             // * a troop-type vehicle (consumable Type-4 stack): one unit rides
             //   inside the army troops list, reserved like any other stack;
